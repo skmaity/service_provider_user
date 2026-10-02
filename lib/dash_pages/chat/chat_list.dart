@@ -37,7 +37,7 @@ class _ChatListState extends State<ChatList> {
           return ListView.builder(
             itemCount: chats.length,
             itemBuilder: (context, index) {
-              var chat = chats[index];
+              // var chat = chats[index];
               // var lastMessage = chat['lastMessage'] ?? "No messages yet";
               // var chatPartner = chat['chatPartner']; // Replace with actual logic to fetch chat partner
 

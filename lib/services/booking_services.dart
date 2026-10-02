@@ -16,17 +16,17 @@ class BookingServices {
           name: doc['name'],
           rating: 3.5,
           specialty: 'all',
-          id: doc['uid'], 
+          id: doc['uid'],
         );
       }).toList();
 
       return servicemenList;
     } catch (e) {
-      print("Error fetching servicemen: $e");
+      // print("Error fetching servicemen: $e");
       return [];
     }
   }
- 
+
   // Add New Booking to Firestore
   Future<bool> addNewBooking(BookingModel booking) async {
     try {
@@ -36,52 +36,53 @@ class BookingServices {
         'date': booking.date.toIso8601String(),
         'time': booking.time,
         'address': booking.address,
-        'serviceman': booking.serviceman, 
+        'serviceman': booking.serviceman,
         'serviceManId': booking.serviceManId,
         'customMsg': booking.customMsg,
         'status': booking.status,
         'price': booking.price,
         'userId': booking.userId,
-        'latitude':booking.latitude,
-        'longitude':booking.longitude, 
-        'isPaid' : 'false'
+        'latitude': booking.latitude,
+        'longitude': booking.longitude,
+        'isPaid': 'false'
       });
-      print("Booking added successfully!");
+      // print("Booking added successfully!");
       return true;
     } catch (e) {
-      print("Error adding booking: $e");
+      // print("Error adding booking: $e");
       return false;
     }
   }
 
- Future<bool> cancelBooking(String bookingId) async {
-  try {
-    await _firestore.collection('bookings').doc(bookingId).update({
-      'status': 'canceled',
-    });
-    print("Booking cancelled successfully!");
-    return true;
-  } catch (e) {
-    print("Error cancelling booking: $e");
-    return false;
+  Future<bool> cancelBooking(String bookingId) async {
+    try {
+      await _firestore.collection('bookings').doc(bookingId).update({
+        'status': 'canceled',
+      });
+      // print("Booking cancelled successfully!");
+      return true;
+    } catch (e) {
+      // print("Error cancelling booking: $e");
+      return false;
+    }
   }
-}
 
   Future<bool> markBookingAsPaid(String bookingId) async {
-  try {
-    // Reference to the 'bookings' collection
-    CollectionReference bookings = FirebaseFirestore.instance.collection('bookings');
+    try {
+      // Reference to the 'bookings' collection
+      CollectionReference bookings =
+          FirebaseFirestore.instance.collection('bookings');
 
-    // Update the 'isPaid' field to true for the specified booking
-    await bookings.doc(bookingId).update({'isPaid': 'true'});
+      // Update the 'isPaid' field to true for the specified booking
+      await bookings.doc(bookingId).update({'isPaid': 'true'});
 
-    print("Booking marked as paid successfully!");
-    return true;
-  } catch (e) {
-    print("Error updating booking: $e");
-    return false;
+      // print("Booking marked as paid successfully!");
+      return true;
+    } catch (e) {
+      // print("Error updating booking: $e");
+      return false;
+    }
   }
-}
 
   // Fetch All Bookings from Firestore
   Future<List<BookingModel>> getAllBookings() async {
@@ -90,26 +91,25 @@ class BookingServices {
 
       List<BookingModel> bookingsList = snapshot.docs.map((doc) {
         return BookingModel(
-          service:  doc['service'],
-          bookingId: doc['bookingId'],
-          date: DateTime.parse(doc['date']),
-          time: doc['time'], 
-          address: doc['address'],
-          serviceman: doc['serviceman'],
-          customMsg: doc['customMsg'],
-          status: doc['status'],
-          price: double.parse(doc['price'].toString()),
-          userId: doc['userId'],
-          serviceManId: doc['serviceManId'],
-          latitude: doc['latitude'],
-          longitude: doc['longitude'],
-          isPaid: doc['isPaid']
-        );
+            service: doc['service'],
+            bookingId: doc['bookingId'],
+            date: DateTime.parse(doc['date']),
+            time: doc['time'],
+            address: doc['address'],
+            serviceman: doc['serviceman'],
+            customMsg: doc['customMsg'],
+            status: doc['status'],
+            price: double.parse(doc['price'].toString()),
+            userId: doc['userId'],
+            serviceManId: doc['serviceManId'],
+            latitude: doc['latitude'],
+            longitude: doc['longitude'],
+            isPaid: doc['isPaid']);
       }).toList();
 
       return bookingsList;
     } catch (e) {
-      print("Error fetching bookings: $e");
+      // print("Error fetching bookings: $e");
       return [];
     }
   }

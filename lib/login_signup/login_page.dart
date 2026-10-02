@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:urbanclap/dash_board/dashboard_page.dart';
 import 'package:urbanclap/login_signup/resetpassword_page.dart';
 import 'package:urbanclap/login_signup/signup_page.dart';
@@ -273,9 +274,16 @@ class _LoginPageState extends State<LoginPage> {
                           );
                           Get.offAll(() => ProfilePage(email: _email.text,phone: '',user: user,));
                         }).catchError((error) {
+                          String message;
+                          if (error is GoogleSignInException) {
+                            message =
+                                error.description ?? error.code.name;
+                          } else {
+                            message = error.toString();
+                          }
                           Get.snackbar(
                             'Login Failed',
-                            error.message ?? 'An error occurred during login.',
+                            message,
                             snackPosition: SnackPosition.BOTTOM,
                             backgroundColor: Colors.redAccent,
                             colorText: Colors.white,

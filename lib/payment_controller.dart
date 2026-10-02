@@ -40,24 +40,22 @@ class PaymentController extends GetxController {
     return true;
   }
 
- void _handlePaymentSuccess(PaymentSuccessResponse response) async {
- BookingServices _bookingServices = BookingServices();
+  void _handlePaymentSuccess(PaymentSuccessResponse response) async {
+    BookingServices bookingServices = BookingServices();
 
+    bool success = await bookingServices.addNewBooking(booking!);
+    success
+        ? Get.offAll(() => DashboardPage())
+        : Get.snackbar('Something went wrong', 'Please try again');
+    bookingServices.markBookingAsPaid(booking!.bookingId);
+    success ? Get.snackbar('payment successfully done', "") : null;
 
- 
-                                  bool success = await _bookingServices.addNewBooking(booking!); 
-                                  success ? 
-Get.offAll(()=> DashboardPage()) : Get.snackbar('Something went wrong', 'Please try again');
-                                    _bookingServices.markBookingAsPaid(booking!.bookingId);
-                                  success ? Get.snackbar('payment successfully done',"") : null;
-
-
-  
     // Log payment success
-    print('Payment successful: ${response.paymentId}');
+    // print('Payment successful: ${response.paymentId}');
 
     // Create a reference to the 'payments' collection
-    CollectionReference payments = FirebaseFirestore.instance.collection('payments');
+    CollectionReference payments =
+        FirebaseFirestore.instance.collection('payments');
 
     // Prepare the data to be uploaded
     Map<String, dynamic> paymentData = {
@@ -67,7 +65,7 @@ Get.offAll(()=> DashboardPage()) : Get.snackbar('Something went wrong', 'Please 
       'status': 'success',
       'timestamp': FieldValue.serverTimestamp(),
       'bookingId': booking!.bookingId,
-      'serviceMenId':booking!.serviceManId,
+      'serviceMenId': booking!.serviceManId,
       'userId': booking!.userId
       // Add other relevant fields if available
     };
@@ -75,20 +73,20 @@ Get.offAll(()=> DashboardPage()) : Get.snackbar('Something went wrong', 'Please 
     try {
       // Upload the data to Firestore
       await payments.add(paymentData);
-      print('Payment data uploaded successfully');
+      // print('Payment data uploaded successfully');
     } catch (e) {
-      print('Failed to upload payment data: $e');
+      // print('Failed to upload payment data: $e');
     }
   }
 
   void _handlePaymentError(PaymentFailureResponse response) {
     // Handle payment error
-    print('Payment failed: ${response.code} - ${response.message}');
+    // print('Payment failed: ${response.code} - ${response.message}');
   }
 
   void _handleExternalWallet(ExternalWalletResponse response) {
     // Handle external wallet selection
-    print('External wallet selected: ${response.walletName}');
+    // print('External wallet selected: ${response.walletName}');
   }
 
   @override

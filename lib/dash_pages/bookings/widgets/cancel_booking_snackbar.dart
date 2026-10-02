@@ -4,18 +4,19 @@ import 'package:urbanclap/dash_board/dashboard_page.dart';
 import 'package:urbanclap/services/booking_services.dart';
 
 class CancelBookingBottomSheet extends StatefulWidget {
-final String id;
+  final String id;
 
-  const CancelBookingBottomSheet({super.key,required this.id});
+  const CancelBookingBottomSheet({super.key, required this.id});
 
   @override
-  State<CancelBookingBottomSheet> createState() => _CancelBookingBottomSheetState();
+  State<CancelBookingBottomSheet> createState() =>
+      _CancelBookingBottomSheetState();
 }
 
 class _CancelBookingBottomSheetState extends State<CancelBookingBottomSheet> {
   final TextEditingController reasonController = TextEditingController();
 
-  BookingServices _bookingServices = BookingServices();
+  final BookingServices _bookingServices = BookingServices();
 
   @override
   Widget build(BuildContext context) {
@@ -57,23 +58,20 @@ class _CancelBookingBottomSheetState extends State<CancelBookingBottomSheet> {
               ElevatedButton(
                 onPressed: () {
                   if (reasonController.text.isNotEmpty) {
-                    _bookingServices.cancelBooking(widget.id).then((v){
-                      if(v){
- Get.back(); // Close the bottom sheet
-                    cancelBookingSnackBar(reasonController.text);
-                    Get.offAll(DashboardPage());
+                    _bookingServices.cancelBooking(widget.id).then((v) {
+                      if (v) {
+                        Get.back(); // Close the bottom sheet
+                        cancelBookingSnackBar(reasonController.text);
+                        Get.offAll(DashboardPage());
+                      } else {
+                        Get.snackbar(
+                          'Error',
+                          'Something went wrong...',
+                          backgroundColor: Colors.red,
+                          colorText: Colors.white,
+                        );
                       }
-                      else{
-                         Get.snackbar(
-                      'Error',
-                      'Something went wrong...',
-                      backgroundColor: Colors.red,
-                      colorText: Colors.white,
-                    );
-                      }
-
                     });
-                   
                   } else {
                     Get.snackbar(
                       'Error',
@@ -98,7 +96,9 @@ class _CancelBookingBottomSheetState extends State<CancelBookingBottomSheet> {
 
 void showCancelBookingBottomSheet(String id) {
   Get.bottomSheet(
-    CancelBookingBottomSheet(id: id,),
+    CancelBookingBottomSheet(
+      id: id,
+    ),
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
     ),

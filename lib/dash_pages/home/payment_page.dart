@@ -4,12 +4,11 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/get_instance.dart';
 import 'package:urbanclap/models/booking_model.dart';
 import 'package:urbanclap/payment_controller.dart';
-import 'package:urbanclap/services/booking_services.dart';
 import 'package:urbanclap/theme.dart';
 
 class PaymentPage extends StatefulWidget {
   final BookingModel booking;
-  const PaymentPage({super.key,required this.booking});
+  const PaymentPage({super.key, required this.booking});
 
   @override
   State<PaymentPage> createState() => _PaymentPageState();
@@ -20,14 +19,12 @@ class _PaymentPageState extends State<PaymentPage> {
   double tax = 18.0;
   double platformFee = 10.0;
 
-
-late BookingServices _bookingServices;
   @override
   void initState() {
     _paymentController.booking = widget.booking;
-    _bookingServices = BookingServices();
     super.initState();
   }
+
   final PaymentController _paymentController = Get.put(PaymentController());
 
   @override
@@ -42,7 +39,7 @@ late BookingServices _bookingServices;
         child: Padding(
           padding: const EdgeInsets.all(16.0),
           child: SizedBox(
-            height: MediaQuery.of(context).size.height-150,
+            height: MediaQuery.of(context).size.height - 150,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -76,7 +73,7 @@ late BookingServices _bookingServices;
                   ),
                 ),
                 SizedBox(height: 20),
-            
+
                 // Section: Warnings
                 DottedBorder(
                   options: RoundedRectDottedBorderOptions(
@@ -113,25 +110,24 @@ late BookingServices _bookingServices;
                   ),
                 ),
                 Spacer(),
-            
+
                 Row(
                   children: [
                     Expanded(
                       child: ElevatedButton(
-                        onPressed: ()async { 
-                                   _paymentController.openCheckout(widget.booking);
-                                 
-                                  
+                        onPressed: () async {
+                          _paymentController.openCheckout(widget.booking);
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: MyTheme.logoColorTheme,
-                          padding:
-                              EdgeInsets.symmetric(horizontal: 50, vertical: 15),
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 50, vertical: 15),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(10),
                           ),
                         ),
-                        child: Text('Pay Now  ₹${totalAmount.toStringAsFixed(2)}'),
+                        child:
+                            Text('Pay Now  ₹${totalAmount.toStringAsFixed(2)}'),
                       ),
                     ),
                   ],

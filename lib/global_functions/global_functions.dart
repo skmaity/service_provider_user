@@ -24,7 +24,6 @@ class GlobalFunctions extends GetxController {
     if (permission == LocationPermission.deniedForever) {
       // Show dialog if permission is permanently denied
       showDialog(
-        context: context,
         builder: (context) => AlertDialog(
           title: Text("Location Required"),
           content: Text("Please enable location permissions in settings."),
@@ -35,6 +34,7 @@ class GlobalFunctions extends GetxController {
             ),
           ],
         ),
+        context: context,
       );
       return;
     }
@@ -42,8 +42,7 @@ class GlobalFunctions extends GetxController {
     if (permission == LocationPermission.whileInUse ||
         permission == LocationPermission.always) {
       // Get current position
-      Position position = await Geolocator.getCurrentPosition(
-          desiredAccuracy: LocationAccuracy.high);
+      Position position = await Geolocator.getCurrentPosition();
 
       // Get address from coordinates
       List<Placemark> placemarks = await placemarkFromCoordinates(

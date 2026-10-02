@@ -15,7 +15,8 @@ import 'package:uuid/uuid.dart';
 class NewBookingPage extends StatefulWidget {
   final String bookingName;
   final String userId;
-  const NewBookingPage({super.key, required this.bookingName,required this.userId});
+  const NewBookingPage(
+      {super.key, required this.bookingName, required this.userId});
 
   @override
   State<NewBookingPage> createState() => _NewBookingPageState();
@@ -56,37 +57,35 @@ class _NewBookingPageState extends State<NewBookingPage> {
     }
   }
 
-  void _navigateToSelectServiceMan() async { 
+  void _navigateToSelectServiceMan() async {
     final ServiceMan? result = await Navigator.push(
-      context, 
+      context,
       MaterialPageRoute(builder: (context) => SelectServiceManPage()),
     );
     if (result != null) {
       setState(() {
         selectedServiceManName = result.name;
         selectedServiceManId = result.id;
-
       });
     }
   }
 
-late final GlobalFunctions _globalFunctions = Get.put(GlobalFunctions());
-@override
+  late final GlobalFunctions _globalFunctions = Get.put(GlobalFunctions());
+  @override
   void initState() {
-   _globalFunctions.requestLocation(context);
+    _globalFunctions.requestLocation(context);
     super.initState();
   }
+
   TextEditingController addressController = TextEditingController();
   void _showError(String message) {
-  ScaffoldMessenger.of(context).showSnackBar(
-    SnackBar(
-      content: Text(message),
-      backgroundColor: Colors.red,
-    ),
-  );
-}
-
-
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor: Colors.red,
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -101,44 +100,49 @@ late final GlobalFunctions _globalFunctions = Get.put(GlobalFunctions());
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Section 1: Date and Time
-              Text('Select Date & Time', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              Text('Select Date & Time',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
               SizedBox(height: 10),
               Row(
                 children: [
                   ElevatedButton(
                     onPressed: () => _selectDate(context),
-                    child: Text(selectedDate == null ? 'Select Date' : '${selectedDate!.toLocal()}'.split(' ')[0]),
+                    child: Text(selectedDate == null
+                        ? 'Select Date'
+                        : '${selectedDate!.toLocal()}'.split(' ')[0]),
                   ),
                   SizedBox(width: 10),
                   ElevatedButton(
                     onPressed: () => _selectTime(context),
-                    child: Text(selectedTime == null ? 'Select Time' : selectedTime!.format(context)),
+                    child: Text(selectedTime == null
+                        ? 'Select Time'
+                        : selectedTime!.format(context)),
                   ),
                 ],
               ),
               Divider(height: 40),
 
               // Section 2: Address
-              Text('Address', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              Text('Address',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
               SizedBox(height: 10),
-              Obx(
-                (){
-                 addressController.text =  _globalFunctions.address.value;
+              Obx(() {
+                addressController.text = _globalFunctions.address.value;
 
-return TextField(
-  controller:addressController , 
+                return TextField(
+                  controller: addressController,
                   onChanged: (value) => setState(() => address = value),
                   decoration: InputDecoration(
                     border: OutlineInputBorder(),
                     hintText: 'Enter your address',
                   ),
                 );
-                } 
-              ),
+              }),
               Divider(height: 40),
 
               // Section 3: Select Service Man
-              Text('Select Service Man', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              Text('Select Service Man',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
               SizedBox(height: 10),
               GestureDetector(
                 onTap: _navigateToSelectServiceMan,
@@ -154,7 +158,9 @@ return TextField(
                     width: double.infinity,
                     alignment: Alignment.center,
                     child: Text(
-                      selectedServiceManName.isEmpty ? 'Select Service Man' : selectedServiceManName,
+                      selectedServiceManName.isEmpty
+                          ? 'Select Service Man'
+                          : selectedServiceManName,
                       style: TextStyle(color: Colors.blue, fontSize: 16),
                     ),
                   ),
@@ -163,7 +169,8 @@ return TextField(
               Divider(height: 40),
 
               // Section 4: Custom Message
-              Text('Custom Message', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              Text('Custom Message',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
               SizedBox(height: 10),
               TextField(
                 controller: customMessageController,
@@ -174,68 +181,66 @@ return TextField(
                 ),
               ),
               SizedBox(height: 20),
- // Submit Button
-Center(
-  child: TextButton.icon(
-    style: ButtonStyle(
-      padding: WidgetStatePropertyAll(EdgeInsets.symmetric(vertical: 5, horizontal: 20)),
-      backgroundColor: WidgetStatePropertyAll(MyTheme.logoColorTheme),
-    ),
-    onPressed: () {
-      // Validation logic
-      if (selectedDate == null) {
-        _showError('Please select a date.');
-        return;
-      }
-      if (selectedTime == null) {
-        _showError('Please select a time.');
-        return;
-      }
-      if (addressController.text.isEmpty) {
-        _showError('Please enter your address.');
-        return;
-      }
-      if (selectedServiceManName.isEmpty) {
-        _showError('Please select a serviceman.');
-        return;
-      }
+              // Submit Button
+              Center(
+                child: TextButton.icon(
+                  style: ButtonStyle(
+                    padding: WidgetStatePropertyAll(
+                        EdgeInsets.symmetric(vertical: 5, horizontal: 20)),
+                    backgroundColor:
+                        WidgetStatePropertyAll(MyTheme.logoColorTheme),
+                  ),
+                  onPressed: () {
+                    // Validation logic
+                    if (selectedDate == null) {
+                      _showError('Please select a date.');
+                      return;
+                    }
+                    if (selectedTime == null) {
+                      _showError('Please select a time.');
+                      return;
+                    }
+                    if (addressController.text.isEmpty) {
+                      _showError('Please enter your address.');
+                      return;
+                    }
+                    if (selectedServiceManName.isEmpty) {
+                      _showError('Please select a serviceman.');
+                      return;
+                    }
 
-      var uuid = Uuid();
+                    var uuid = Uuid();
 
-        DateTime bookingTime = DateTime(
-    selectedTime!.hour,
-    selectedTime!.minute,
-  );
-      
-      // Create BookingModel instance with all required data
-      var bookingData = BookingModel(  
-        service: widget.bookingName,
-        bookingId: uuid.v4(),
-        date: selectedDate!,
-        time: selectedTime!.format(context),
-        address: addressController.text, 
-        serviceman: selectedServiceManName,
-        serviceManId: selectedServiceManId,
-        customMsg: customMessageController.text,
-        status: 'Pending',
-        price: 150.0,
-        userId: widget.userId,
-        latitude: _globalFunctions.latitude.string,
-        longitude:  _globalFunctions.longitude.string,
-        isPaid: 'false'
-      ); 
+                    //       DateTime bookingTime = DateTime(
+                    //   selectedTime!.hour,
+                    //   selectedTime!.minute,
+                    // );
 
-      // Navigate to PaymentPage
-      Get.to(() => PaymentPage(booking: bookingData));
-    },
-    iconAlignment: IconAlignment.end,
-    icon: Icon(Icons.arrow_forward_rounded),
-    label: Text('Next'),
-  ),
-)
+                    // Create BookingModel instance with all required data
+                    var bookingData = BookingModel(
+                        service: widget.bookingName,
+                        bookingId: uuid.v4(),
+                        date: selectedDate!,
+                        time: selectedTime!.format(context),
+                        address: addressController.text,
+                        serviceman: selectedServiceManName,
+                        serviceManId: selectedServiceManId,
+                        customMsg: customMessageController.text,
+                        status: 'Pending',
+                        price: 150.0,
+                        userId: widget.userId,
+                        latitude: _globalFunctions.latitude.string,
+                        longitude: _globalFunctions.longitude.string,
+                        isPaid: 'false');
 
-
-             
+                    // Navigate to PaymentPage
+                    Get.to(() => PaymentPage(booking: bookingData));
+                  },
+                  iconAlignment: IconAlignment.end,
+                  icon: Icon(Icons.arrow_forward_rounded),
+                  label: Text('Next'),
+                ),
+              )
             ],
           ),
         ),

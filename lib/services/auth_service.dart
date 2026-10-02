@@ -17,20 +17,26 @@ class AuthService {
   // Google Sign-In
   Future<UserCredential> signInWithGoogle() async {
     Myloader().showLoaderDialog(Get.context!);
-    _googleSignInInitialization ??= GoogleSignIn.instance.initialize();
-    await _googleSignInInitialization;
+    try {
+      _googleSignInInitialization ??= GoogleSignIn.instance.initialize();
+      await _googleSignInInitialization;
 
-    final GoogleSignInAccount gUser = await GoogleSignIn.instance.authenticate();
-    final GoogleSignInAuthentication gAuth = gUser.authentication;
-    final credential = GoogleAuthProvider.credential(
-      idToken: gAuth.idToken,
-    );
-    UserCredential userCredential = await _auth.signInWithCredential(credential);
+      final GoogleSignInAccount gUser =
+          await GoogleSignIn.instance.authenticate();
+      final GoogleSignInAuthentication gAuth = gUser.authentication;
+      final credential = GoogleAuthProvider.credential(
+        idToken: gAuth.idToken,
+      );
+      UserCredential userCredential =
+          await _auth.signInWithCredential(credential);
 
-    // Save user data
-    await saveUserData(userCredential.user!);
-    Get.back();
-    return userCredential;
+      // Save user data
+      await saveUserData(userCredential.user!);
+      return userCredential;
+    } finally {
+      // Always dismiss the loader, whether sign-in succeeded or failed.
+      Get.back();
+    }
   }
 
   // Email and Password Sign-Up

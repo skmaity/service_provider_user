@@ -3,7 +3,6 @@ import 'package:urbanclap/dash_pages/bookings/bookings_page.dart';
 import 'package:urbanclap/dash_pages/home/home_page.dart';
 import 'package:urbanclap/dash_pages/offers/offers_page.dart';
 import 'package:urbanclap/dash_pages/profile_page_dash.dart';
-import 'package:urbanclap/global_functions/global_functions.dart';
 import 'package:urbanclap/theme.dart';
 
 class DashboardPage extends StatefulWidget {
@@ -15,15 +14,13 @@ class DashboardPage extends StatefulWidget {
 
 class _DashboardPageState extends State<DashboardPage> {
   int _currentIndex = 0;
- 
+
   final List<Widget> _pages = [
     HomePage(),
     BookingsPage(),
     OffersPage(),
     ProfilePageDash()
   ];
-
-
 
   @override
   void initState() {

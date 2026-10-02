@@ -16,7 +16,7 @@ class OfferServices {
 
       return offersList;
     } catch (e) {
-      print("Error fetching offers: $e");
+      // print("Error fetching offers: $e");
       return [];
     }
   }

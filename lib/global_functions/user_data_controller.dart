@@ -14,53 +14,51 @@ class UserDataController extends GetxController {
   RxList<ServiceMan> allServicemenList = <ServiceMan>[].obs;
   Rxn<ServiceMan> currentUser = Rxn<ServiceMan>();
   RxBool isProfilePictureUploading = false.obs;
- late User? user;
+  late User? user;
 
   @override
   void onInit() {
-  user = FirebaseAuth.instance.currentUser;
+    user = FirebaseAuth.instance.currentUser;
     setProfileFromUser();
     fetchCurrentServicemanData();
     super.onInit();
   }
 
- Future<void> fetchCurrentServicemanData() async {
-  try {
-    // Fetch the specific document of the current user
-    DocumentSnapshot documentSnapshot = await FirebaseFirestore.instance
-        .collection('servicemens')
-        .doc(user!.uid)
-        .get();
+  Future<void> fetchCurrentServicemanData() async {
+    try {
+      // Fetch the specific document of the current user
+      DocumentSnapshot documentSnapshot = await FirebaseFirestore.instance
+          .collection('servicemens')
+          .doc(user!.uid)
+          .get();
 
-    if (documentSnapshot.exists) {
-      // Convert Firestore document to ServiceMan model
-      currentUser.value = ServiceMan.fromJson(documentSnapshot.data() as Map<String, dynamic>);
-    } else {
-      print("No data found for the current user.");
+      if (documentSnapshot.exists) {
+        // Convert Firestore document to ServiceMan model
+        currentUser.value = ServiceMan.fromJson(
+            documentSnapshot.data() as Map<String, dynamic>);
+      } else {
+        // print("No data found for the current user.");
+      }
+    } catch (e) {
+      // print("Error fetching current serviceman data: $e");
     }
-  } catch (e) {
-    print("Error fetching current serviceman data: $e");
   }
-}
-
 
   void setProfileFromUser() {
     if (user != null) {
       if (user!.photoURL != null && user!.photoURL!.isNotEmpty) {
         userPhotoUrl.value = user!.photoURL!;
       } else {
-        if (currentUser.value != null){
-          
-          if(currentUser.value!.imageUrl.isNotEmpty) {
-          userPhotoUrl.value = currentUser.value!.imageUrl;
-        }
+        if (currentUser.value != null) {
+          if (currentUser.value!.imageUrl.isNotEmpty) {
+            userPhotoUrl.value = currentUser.value!.imageUrl;
+          }
         }
       }
     }
   }
 
-
-   Future<void> changeProfilePictureTo() async {
+  Future<void> changeProfilePictureTo() async {
     try {
       final ImagePicker picker = ImagePicker();
       XFile? pickedFile = await picker.pickImage(source: ImageSource.gallery);
@@ -98,7 +96,7 @@ class UserDataController extends GetxController {
       Get.snackbar("Success", "Profile picture updated successfully!",
           snackPosition: SnackPosition.BOTTOM);
     } catch (e) {
-      print("Error changing profile picture: $e");
+      // print("Error changing profile picture: $e");
       Get.snackbar("Error", "Failed to update profile picture",
           snackPosition: SnackPosition.BOTTOM);
     } finally {

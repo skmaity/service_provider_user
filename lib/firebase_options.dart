@@ -50,19 +50,18 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyAj6cKazyTOILLT8810g9QRVFFYDqo-gpQ',
-    appId: '1:457292346496:android:657db9c0dc019195542265',
-    messagingSenderId: '457292346496',
-    projectId: 'urbanclap-6214c',
-    storageBucket: 'urbanclap-6214c.firebasestorage.app',
+    apiKey: 'AIzaSyDdVbA8eI7QHGmqX1jlcZe1_lqKj9gJeac',
+    appId: '1:664729045491:android:f5f4ecde448714c00caa86',
+    messagingSenderId: '664729045491',
+    projectId: 'service-provider-365f7',
+    storageBucket: 'service-provider-365f7.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyBB78q4i0MBTbUEW9Ee6ipWvVcH4uXft7s',
-    appId: '1:457292346496:ios:09ce13350b4d7ade542265',
-    messagingSenderId: '457292346496',
-    projectId: 'urbanclap-6214c',
-    storageBucket: 'urbanclap-6214c.firebasestorage.app',
+    apiKey: 'AIzaSyBAh5Kyb4ALBZlv6J6fGJv19Xlqb9GSJ24',
+    appId: '1:664729045491:ios:5f5771a5bf5749210caa86',
+    messagingSenderId: '664729045491',
+    projectId: 'service-provider-365f7',
+    storageBucket: 'service-provider-365f7.firebasestorage.app',
     iosBundleId: 'com.example.urbanclap',
   );
 }

@@ -22,17 +22,14 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      title: 'Flutter Demo',
       theme: ThemeData(
         textTheme: GoogleFonts.josefinSansTextTheme(),
         colorScheme: ColorScheme.fromSeed(seedColor: MyTheme.logoColorTheme),
         useMaterial3: true,
       ),
-      home:
-          //  FirebaseAuth.instance.currentUser == null
-          //     ? const LoginPage()
-          //     :
-          const DashboardPage(),
+      home: FirebaseAuth.instance.currentUser == null
+          ? const LoginPage()
+          : const DashboardPage(),
     );
   }
 }
